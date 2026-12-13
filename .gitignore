@@ -22,3 +22,14 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+
+# Local WARROOM workspace and offline builds
+/.warroom/
+research/local/
+brief.json
+result.json
+WARROOM.html
+WARROOM.md
+WARROOM-*.json
+DIRECTOR_HANDOFF.json
+START_HERE.md

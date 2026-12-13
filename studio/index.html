@@ -1,0 +1,76 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARROOM / Студия решений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111214;color:#f3f2ed;font:16px/1.5 Arial,sans-serif}main{max-width:1180px;padding:24px 5vw;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #38393a;padding:0 0 18px}strong{letter-spacing:-1px;font-size:24px}b,a,small{color:#c3fa70}small,label{font:13px/1.6 monospace}h1{font-size:clamp(40px,6vw,78px);letter-spacing:-.065em;line-height:1;margin:40px 0 16px}p{color:#bdbdbf}article{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;margin:30px 0}aside{background:#1c1d20;padding:24px;border-radius:16px}h2{margin:7px 0;letter-spacing:-1px}textarea,select,button,input{font:inherit;max-width:100%}select,textarea{display:block;width:100%;background:#18191b;color:inherit;border:1px solid #46484c;border-radius:8px;padding:12px;margin:5px 0 14px}textarea{resize:vertical;font:16px/1.5 Arial}button{border:1px solid #505153;background:transparent;color:white;padding:11px 16px;border-radius:30px;cursor:pointer;margin:4px 0}button:hover{border-color:#c3fa70}button.active,.go{background:#c3fa70;color:#111;border-color:#c3fa70}details{padding:14px 0;border-top:1px solid #393b3e}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace;max-height:55vh;overflow:auto}#notice{color:#ffbd80}li{margin:7px 0}ul{padding-left:20px}section{padding-bottom:32px} [hidden]{display:none!important}@media(max-width:750px){article{grid-template-columns:1fr}aside{padding:18px}}
+</style>
+<main><header><strong><b>◒</b> WARROOM <small>02</small></strong><small>LOCAL / STUDIO</small></header>
+<h1>Студия решений</h1><p>Выбери задачу, подготовь сессию и передай её своему AI-ассистенту. Данные остаются в этой вкладке до экспорта.</p>
+<nav id="modes"></nav><p id="description"></p>
+<article><div>
+<label for="domain">Направление</label><select id="domain"><option value="auto">Определить по тексту</option></select>
+<label for="brief">Замысел, сценарий или рабочая задача</label>
+<textarea id="brief" rows="7" placeholder="Хочу создать AI-инфлюенсера, который разбирает музыку в кино…"></textarea>
+<details><summary>Профиль автора и утверждённые решения</summary>
+<label for="profile">Опыт, аудитория, ресурсы, бюджет, сроки</label><textarea id="profile" rows="3"></textarea>
+<label for="locked">Что нельзя менять без согласования</label><textarea id="locked" rows="3"></textarea></details>
+<details><summary>База знаний · <span id="count">0</span></summary><p>Добавь месячные JSON-сводки. Данные старше 30 дней будут отмечены для перепроверки.</p><input type="file" id="file" multiple accept=".json"></details>
+<label><input id="deep" type="checkbox"> Расширенный отбор в режимах «Поиск» и «Развитие»</label><br>
+<button class="go" id="generate">Собрать задание →</button> <button id="save">Сохранить ввод</button>
+</div><aside><small>СОСТАВ СОВЕТА</small><h2 id="name"></h2><ul id="roles"></ul><small>РЕЗУЛЬТАТ</small><p id="out"></p><div id="notes"></div></aside></article>
+<div role="alert" id="notice"></div>
+<section hidden id="session"><h2>01 / Задание для AI</h2><p>Перед отправкой проверь личные данные. Вставь задание в чат или открой файл в IDE.</p>
+<button id="copy">Копировать</button> <button id="download">Скачать задание</button>
+<pre id="prompt"></pre>
+<h2>02 / Ответ совета</h2>
+<textarea id="result" rows="4" placeholder="Вставь полученный JSON"></textarea><button class="go" id="validate">Проверить и собрать отчёт</button><p id="error" role="alert"></p>
+<div hidden id="final"><pre id="report"></pre><button id="export">Скачать отчёт</button> <button id="director">Пакет Director OS</button></div></section>
+<details><summary>Продолжить из сохранённого ввода</summary><input id="restore" type="file" accept=".json"></details></main>
+<script type="module">
+import {plan,review,route,research,modes,packs} from './core.mjs'
+const $=id=>document.getElementById(id)
+let mode='evolve',items=[],answer
+function input(){return {mode,domain:$('domain').value,brief:$('brief').value,profile:$('profile').value,locked:$('locked').value,deep:$('deep').checked,research:{items}}}
+function update(){
+ $('session').hidden=true;$('final').hidden=true;$('notice').textContent=''
+ const b=input(),keys=route(b.brief.slice(0,900)),key=b.domain==='auto'?keys[0]:b.domain,p=packs[key]
+ $('name').textContent=p.name
+ $('roles').replaceChildren(...p.team.map(r=>{const el=document.createElement('li');el.textContent=r;return el}))
+ $('out').textContent=p.output
+ $('description').textContent=modes[mode]
+ $('count').textContent=items.length
+ const refs=research({items}).filter(i=>i.domain===key)
+ $('notes').textContent='Источников в сессии: '+refs.length+' · Перепроверить: '+refs.filter(i=>i.stale).length
+ if(keys.length>1&&b.domain==='auto')$('notice').textContent='Возможны несколько направлений. Выбран раздел «'+p.name+'». Его можно сменить вручную.'
+ for(const el of $('modes').children)el.classList.toggle('active',el.value===mode)
+}
+function save(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+for(const [k,p] of Object.entries(packs))$('domain').add(new Option(p.name,k))
+for(const [k,v] of Object.entries(modes)){let el=document.createElement('button');el.value=k;el.textContent=v.split(' —')[0];el.onclick=()=>{mode=k;update()};$('modes').append(el,' ')}
+for(const id of ['domain','brief','profile','locked','deep'])$(id).oninput=update
+$('file').onchange=async e=>{try{
+ const next=[...items]
+ for(const f of e.target.files)next.push(...research(JSON.parse(await f.text())))
+ items=[...new Map(next.map(r=>[JSON.stringify([r.domain,r.url,r.claim,r.date]),r])).values()];update()
+}catch(err){$('notice').textContent=err.message}}
+$('restore').onchange=async e=>{try{
+ const b=JSON.parse(await e.target.files[0].text());plan(b);items=research(b.research||{items:[]});mode=b.mode
+ for(const k of ['brief','profile','domain','locked'])$(k).value=b[k]|| (k==='domain'?'auto':'')
+ $('deep').checked=b.deep===true;update()
+}catch(err){$('notice').textContent=err.message}}
+$('generate').onclick=()=>{try{
+ $('prompt').textContent=plan(input()).prompt;$('session').hidden=false;$('result').value='';$('final').hidden=true;$('error').textContent='';$('session').scrollIntoView()
+}catch(e){$('notice').textContent=e.message}}
+$('save').onclick=()=>save('brief.json',input())
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Скачай задание справа'}}
+$('download').onclick=()=>save('WARROOM.md',$('prompt').textContent)
+$('result').oninput=()=>{$('final').hidden=true}
+$('validate').onclick=()=>{try{
+ answer=review(input(),JSON.parse($('result').value));$('report').textContent=answer.report;$('director').hidden=!answer.handoff;$('final').hidden=false;$('error').textContent=''
+}catch(e){$('final').hidden=true;$('error').textContent=e.message}}
+$('export').onclick=()=>save('START_HERE.md',answer.report)
+$('director').onclick=()=>save('DIRECTOR_HANDOFF.json',answer.handoff)
+update()
+</script></html>
