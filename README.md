@@ -1,32 +1,34 @@
-# WARROOM 2 · Студия решений
+# WARROOM 2 · Decision Studio
 
 A domain-aware protocol for AI assistants with an optional offline session builder. MIT. No runtime packages, telemetry or API keys.
 
-## Начало
+## Getting started
 
-В IDE откройте репозиторий и попросите ассистента прочитать AGENTS.md. Примеры:
+Open the repository in your IDE and ask your assistant to read AGENTS.md. Try these briefs:
 
-- «Разбери этот синопсис. Сохрани финал. Укажи, в какой момент зритель теряет мотивацию героя».
-- «Придумай AI-инфлюенсера о звуке города. На производство есть четыре часа в неделю. Начни с пилота».
-- «Найди простую проверку спроса для продукта. Остановись перед разработкой».
+- “Review this synopsis. Keep the ending. Identify where viewers lose track of the protagonist’s motivation.”
+- “Develop an AI influencer exploring urban sound. I have four hours per week. Start with a pilot.”
+- “Find a simple demand test for my product. Stop before implementation.”
 
-Второй вариант — автономная форма. Выполните в корне репозитория с Node.js 20+:
+You can also run the following command from the repository root using Node.js 20+:
 
     node studio/bundle.mjs
 
-Откройте WARROOM.html в браузере. Выберите режим и направление, добавьте материал и ограничения. «Собрать задание» формирует запрос для вашего ассистента. Передайте его модели, вставьте чистый JSON-ответ и нажмите «Проверить и собрать отчёт». Выгрузите Markdown. Форма не вызывает модель и не проверяет достоверность её выводов автоматически. Перед закрытием вкладки сохраните ввод и отчёт. При передаче запроса модели ей становятся доступны включённые в запрос материалы.
+Open WARROOM.html in a browser. Select a mode and domain and enter your brief and constraints. Choose **Build prompt**, send the prompt to your assistant, paste its JSON response into the form and choose **Validate and build report**. Download the Markdown report. The form does not call models or independently verify claims. Save the brief and report before closing the tab. Review private material before sharing the prompt.
 
-## Режимы
+## Modes and language
 
-Поиск создаёт альтернативы. Развитие объединяет лучшие механики. Разбор проверяет существующую работу. Запуск готовит план и приёмку или проверку блокирующей гипотезы. Глубокий отбор действует только для первых двух режимов.
+Discover explores alternatives. Evolve combines the best mechanisms. Challenge reviews existing work. Launch prepares a handoff or an experiment for a blocking assumption. Expanded exploration applies only to Discover and Evolve.
 
-Направления: кино и истории, виртуальные авторы, продукты, музыка и визуалы, системы, другая область. Автовыбор — подсказка по первым 900 символам. При смешанной задаче выберите ведущую область вручную. Набор ролей, методы, веса и выходные материалы задаёт studio/core.mjs. Для нового профиля добавьте ключ, регулярное выражение, команду, метод, источники, результат и критерии. Укажите веса суммой 100 либо оставьте равные.
+The six boards cover film and story, AI creators, products, music and visuals, systems and custom domains. Automatic selection uses the first 900 characters. Choose a lead domain manually for mixed briefs. Extend studio/core.mjs with a matching expression, team, method, research, output and criteria. Use equal weights or specify weights totaling 100.
 
-## Данные и обновления
+The interface and new project deliverables default to English. The assistant can discuss work in Russian. Preserve source quotes and approved canon in their original language. Explicit requests for another output language take priority.
 
-Файлы проектов храните в projects/ или вне Git. Для ежемесячного обзора используйте research.md. В разделе «База знаний» загрузите один или несколько файлов JSON. Форма передаст только записи выбранной области и пометит устаревшие. Сохранение ввода включает профиль и импортированные сводки. Не публикуйте такие файлы.
+## Data and updates
 
-Для кино форма дополнительно выгружает DIRECTOR_HANDOFF.json. Это пакет для ручной передачи, без сетевой синхронизации. В нём source — исходный материал, locked — только явно указанный автором канон, proposed — рекомендации, open — риски, nextTest — проверка. При переносе в Director OS сверяйте текущую версию Film Bible. Статус pending не даёт права менять канон.
+Keep private material in projects/ or outside Git. See research.md for monthly reviews. Import JSON summaries under **Knowledge base**. Only records matching the selected domain enter the prompt. Older records are flagged for review. Saved briefs include your profile and imported summaries. Keep those files private.
+
+Film sessions can export DIRECTOR_HANDOFF.json for manual transfer. The package includes source, locked decisions, proposed changes, open risks and nextTest. Compare it with the current Film Bible before applying any change. A pending packet never authorizes a canon edit.
 
 ## CLI and tests
 

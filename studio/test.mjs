@@ -9,13 +9,13 @@ for(const [key,brief] of Object.entries(cases)){
  assert.equal(p.key,key)
  assert.ok(p.prompt.includes(packs[key].method))
  const r={domain:key,mode,decision:'a',deliverable:'new',scores:packs[key].criteria.map(()=>10),tasks:[{owner:'a',work:'b',accept:'c'}],blockers:[],evidence:[{claim:'test',basis:'',status:'hypothesis',critical:true}],experiment:{action:'a',pass:'b',fail:'c'},dissent:''}
- assert.equal(review(b,r).stage,'Сначала проверка')
+ assert.equal(review(b,r).stage,'Validate first')
  assert.equal(review(b,r).score,100)
  r.evidence[0].status='verified'
  assert.throws(()=>review(b,r))
  r.evidence[0].basis='строка 1'
  const out=review(b,r)
- assert.equal(out.stage,'На решение автора')
+ assert.equal(out.stage,'Ready for author review')
  if(key==='film'){
  assert.equal(out.handoff.locked,b.locked)
  assert.equal(out.handoff.approval,'pending')
@@ -72,4 +72,15 @@ test('UI wiring with a minimal DOM: generate, validate, clear',()=>{
  e.brief.oninput()
  assert.ok(e.session.hidden)
  assert.equal(e.name.textContent,packs.creator.name)
+})
+test('English UI and prompts with bilingual input',()=>{
+ assert.doesNotMatch(readFileSync('index.html','utf8'),/[а-яё]/iu)
+ for(const [brief,key] of [['AI influencer','creator'],['Review my script','film'],['Music album','music'],['Business plan','venture'],['Automation','systems'],['Museum','custom']]){
+ const session=plan({brief,mode:'discover'})
+ assert.equal(session.key,key)
+ assert.doesNotMatch(session.prompt,/[а-яё]/iu)
+ }
+ const b=plan({brief:'Проверь сценарий',locked:'Дочь помнит мелодию',mode:'challenge'})
+ assert.match(b.prompt,/Use English/)
+ assert.match(b.prompt,/Дочь помнит мелодию/)
 })
