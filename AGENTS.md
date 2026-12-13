@@ -1,0 +1,2 @@
+# WARROOM
+For a user session, follow warroom_protocol.md, the relevant domain in studio/core.mjs and memory/hive_mind.md. Operate in the author's language. If a prepared request specifies JSON, respect that output format. For a repository edit, work directly on the requested change. Never add real client materials, session logs, credentials or personal profile data to Git. Test with cd studio && node --test test.mjs.

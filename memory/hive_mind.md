@@ -1,26 +1,11 @@
-# The Hive Mind (Global Agent Memory)
+# Scoped lessons
 
-This document contains the distilled, permanent lessons the WARROOM agents have learned across all sessions and projects. Agents must review this file to ensure they do not repeat past architectural or business mistakes.
+Treat prior decisions as hypotheses. Check context, alternatives and outcomes before reuse.
 
-## Fundamental Architectural Lessons
-1. **The Aggregator Pattern over Heavy Hosting (Beatsonality)**
-   - *Context:* Initial idea required hosting heavy multi-track stems and building a browser DAW. Pivoted to an Aggregator (indexing YouTube/BeatStars) and creating 30-second low-res previews.
-   - *The Rule:* To bypass the "Cold-Start Problem" and avoid massive AWS costs for unproven features, always default to an Aggregator/Scraping model first. Process data on the client-side (Web Audio API) to save server rendering costs.
+## Beatsonality · early music discovery · historical, unverified
+- The team considered indexing existing catalogues and low-resolution 30-second previews with client-side Web Audio instead of hosting stems and a browser DAW. Compare rights, platform terms, reliability, latency and actual hosting cost before reuse. This may fail where reliable licensed access is missing or the core task is precise editing.
+- One-click preview, auto-mashup or polish may serve artists seeking an instant result. Compare completion and repeat use against editable controls with the target audience. Preserve control for professional workflows.
 
-2. **[Insert Lesson Title Here]**
-   - *Context:* [Briefly describe the mistake or discovery made during a previous session]
-   - *The Rule:* [What must the agents strictly do or avoid in the future?]
+No measured outcome or review date was recorded for either lesson. Revalidate before adoption.
 
-## Business Model & Economics Lessons
-1. **[Insert Lesson Title Here]**
-   - *Context:* [Briefly describe the mistake or discovery made during a previous session]
-   - *The Rule:* [What must the agents strictly do or avoid in the future?]
-
-## User Experience & Gamification Lessons
-1. **"One-Click Magic" Over Complex Tooling (Beatsonality)**
-   - *Context:* Initially tried to give artists a DAW to mute drums and edit stems. Realized artists don't want to be engineers; they want to sound good instantly.
-   - *The Rule:* Never give the user a complex tool if you can give them a single button that triggers "Magic" (e.g., Auto-Mashup, Studio Polish). UX must sell an emotion, not a workflow.
-
-2. **[Insert Lesson Title Here]**
-   - *Context:* [Briefly describe the mistake or discovery made during a previous session]
-   - *The Rule:* [What must the agents strictly do or avoid in the future?]
+New private entries belong in projects/<slug>/lessons.md. Include domain, decision date, expected outcome, observed result, evidence, limitations and revisit date. Only publish explicitly approved, anonymized generalizations.
