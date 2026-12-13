@@ -1,37 +1,38 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WARROOM / Студия решений</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARROOM / Decision Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111214;color:#f3f2ed;font:16px/1.5 Arial,sans-serif}main{max-width:1180px;padding:24px 5vw;margin:auto}
 header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #38393a;padding:0 0 18px}strong{letter-spacing:-1px;font-size:24px}b,a,small{color:#c3fa70}small,label{font:13px/1.6 monospace}h1{font-size:clamp(40px,6vw,78px);letter-spacing:-.065em;line-height:1;margin:40px 0 16px}p{color:#bdbdbf}article{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;margin:30px 0}aside{background:#1c1d20;padding:24px;border-radius:16px}h2{margin:7px 0;letter-spacing:-1px}textarea,select,button,input{font:inherit;max-width:100%}select,textarea{display:block;width:100%;background:#18191b;color:inherit;border:1px solid #46484c;border-radius:8px;padding:12px;margin:5px 0 14px}textarea{resize:vertical;font:16px/1.5 Arial}button{border:1px solid #505153;background:transparent;color:white;padding:11px 16px;border-radius:30px;cursor:pointer;margin:4px 0}button:hover{border-color:#c3fa70}button.active,.go{background:#c3fa70;color:#111;border-color:#c3fa70}details{padding:14px 0;border-top:1px solid #393b3e}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace;max-height:55vh;overflow:auto}#notice{color:#ffbd80}li{margin:7px 0}ul{padding-left:20px}section{padding-bottom:32px} [hidden]{display:none!important}@media(max-width:750px){article{grid-template-columns:1fr}aside{padding:18px}}
 </style>
 <main><header><strong><b>◒</b> WARROOM <small>02</small></strong><small>LOCAL / STUDIO</small></header>
-<h1>Студия решений</h1><p>Выбери задачу, подготовь сессию и передай её своему AI-ассистенту. Данные остаются в этой вкладке до экспорта.</p>
+<h1>Decision Studio</h1><p>Build a brief for your AI assistant. Your work stays in this tab until you export it.</p>
 <nav id="modes"></nav><p id="description"></p>
 <article><div>
-<label for="domain">Направление</label><select id="domain"><option value="auto">Определить по тексту</option></select>
-<label for="brief">Замысел, сценарий или рабочая задача</label>
-<textarea id="brief" rows="7" placeholder="Хочу создать AI-инфлюенсера, который разбирает музыку в кино…"></textarea>
-<details><summary>Профиль автора и утверждённые решения</summary>
-<label for="profile">Опыт, аудитория, ресурсы, бюджет, сроки</label><textarea id="profile" rows="3"></textarea>
-<label for="locked">Что нельзя менять без согласования</label><textarea id="locked" rows="3"></textarea></details>
-<details><summary>База знаний · <span id="count">0</span></summary><p>Добавь месячные JSON-сводки. Данные старше 30 дней будут отмечены для перепроверки.</p><input type="file" id="file" multiple accept=".json"></details>
-<label><input id="deep" type="checkbox"> Расширенный отбор в режимах «Поиск» и «Развитие»</label><br>
-<button class="go" id="generate">Собрать задание →</button> <button id="save">Сохранить ввод</button>
-</div><aside><small>СОСТАВ СОВЕТА</small><h2 id="name"></h2><ul id="roles"></ul><small>РЕЗУЛЬТАТ</small><p id="out"></p><div id="notes"></div></aside></article>
+<label for="domain">Domain</label><select id="domain"><option value="auto">Detect from brief</option></select>
+<label for="brief">Idea, script or project brief</label>
+<textarea id="brief" rows="7" placeholder="I want to create an AI influencer who breaks down film scores…"></textarea>
+<details><summary>Creator profile and approved decisions</summary>
+<label for="profile">Experience, audience, resources, budget and timeline</label><textarea id="profile" rows="3"></textarea>
+<label for="locked">What must stay unchanged?</label><textarea id="locked" rows="3"></textarea></details>
+<details><summary>Knowledge base · <span id="count">0</span></summary><p>Import monthly JSON updates. Sources older than 30 days will be flagged for review.</p><input type="file" id="file" multiple accept=".json"></details>
+<label><input id="deep" type="checkbox"> Explore more options in Discover and Evolve</label><br>
+<button class="go" id="generate">Build prompt →</button> <button id="save">Save brief</button>
+</div><aside><small>YOUR BOARD</small><h2 id="name"></h2><ul id="roles"></ul><small>DELIVERABLES</small><p id="out"></p><div id="notes"></div></aside></article>
 <div role="alert" id="notice"></div>
-<section hidden id="session"><h2>01 / Задание для AI</h2><p>Перед отправкой проверь личные данные. Вставь задание в чат или открой файл в IDE.</p>
-<button id="copy">Копировать</button> <button id="download">Скачать задание</button>
+<section hidden id="session"><h2>01 / AI prompt</h2><p>Check for private details before sharing. Paste the prompt into a chat or open the file in your IDE.</p>
+<button id="copy">Copy prompt</button> <button id="download">Download prompt</button>
 <pre id="prompt"></pre>
-<h2>02 / Ответ совета</h2>
-<textarea id="result" rows="4" placeholder="Вставь полученный JSON"></textarea><button class="go" id="validate">Проверить и собрать отчёт</button><p id="error" role="alert"></p>
-<div hidden id="final"><pre id="report"></pre><button id="export">Скачать отчёт</button> <button id="director">Пакет Director OS</button></div></section>
-<details><summary>Продолжить из сохранённого ввода</summary><input id="restore" type="file" accept=".json"></details></main>
+<h2>02 / Board response</h2>
+<textarea id="result" rows="4" placeholder="Paste the JSON response here"></textarea><button class="go" id="validate">Validate and build report</button><p id="error" role="alert"></p>
+<div hidden id="final"><pre id="report"></pre><button id="export">Download report</button> <button id="director">Export Director OS package</button></div></section>
+<details><summary>Open a saved brief</summary><input id="restore" type="file" accept=".json"></details></main>
 <script type="module">
 import {plan,review,route,research,modes,packs} from './core.mjs'
 const $=id=>document.getElementById(id)
 let mode='evolve',items=[],answer
 function input(){return {mode,domain:$('domain').value,brief:$('brief').value,profile:$('profile').value,locked:$('locked').value,deep:$('deep').checked,research:{items}}}
 function update(){
+ $('copy').textContent='Copy prompt'
  $('session').hidden=true;$('final').hidden=true;$('notice').textContent=''
  const b=input(),keys=route(b.brief.slice(0,900)),key=b.domain==='auto'?keys[0]:b.domain,p=packs[key]
  $('name').textContent=p.name
@@ -40,8 +41,8 @@ function update(){
  $('description').textContent=modes[mode]
  $('count').textContent=items.length
  const refs=research({items}).filter(i=>i.domain===key)
- $('notes').textContent='Источников в сессии: '+refs.length+' · Перепроверить: '+refs.filter(i=>i.stale).length
- if(keys.length>1&&b.domain==='auto')$('notice').textContent='Возможны несколько направлений. Выбран раздел «'+p.name+'». Его можно сменить вручную.'
+ $('notes').textContent='Sources in session: '+refs.length+' · Review due: '+refs.filter(i=>i.stale).length
+ if(keys.length>1&&b.domain==='auto')$('notice').textContent='Several domains match. Selected '+p.name+'. You can change it above.'
  for(const el of $('modes').children)el.classList.toggle('active',el.value===mode)
 }
 function save(name,data){
@@ -64,7 +65,7 @@ $('generate').onclick=()=>{try{
  $('prompt').textContent=plan(input()).prompt;$('session').hidden=false;$('result').value='';$('final').hidden=true;$('error').textContent='';$('session').scrollIntoView()
 }catch(e){$('notice').textContent=e.message}}
 $('save').onclick=()=>save('brief.json',input())
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Скачай задание справа'}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Use Download prompt'}}
 $('download').onclick=()=>save('WARROOM.md',$('prompt').textContent)
 $('result').oninput=()=>{$('final').hidden=true}
 $('validate').onclick=()=>{try{
